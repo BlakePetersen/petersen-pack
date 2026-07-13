@@ -229,7 +229,7 @@ Plans:
 
 **Depends on**: Phase 31 (the dual-Ajv collapse in `frontmatter-schema.ts` lands first, so its test fixes target the final shape)
 
-**Requirements**: TBD
+**Requirements**: TEST-01, TEST-02, TEST-03, TEST-04, TEST-05, TEST-06, TEST-07, TEST-08, TEST-09 *(derived + ratified from 32-RESEARCH.md; all nine re-verified against `main` @ e87d994 post-Phase-31)*
 
 Tests that pass without proving what they claim. (The JSON.parse manifest guard and BlinkError tagging from the original Phase 27 review landed in PR #132.)
 
@@ -243,10 +243,14 @@ Tests that pass without proving what they claim. (The JSON.parse manifest guard 
 - No `loadMigrations` sort-order test; velite-runner drops `result.signal` (SIGKILL collapses to `-1`); `perf-baseline.ts` swallows stderr; migration catch stringifies non-Error throws as `[object Object]`
 - `@blink/cli#test` needs `dependsOn: ["build"]` in turbo.json — `build.test.ts` asserts the built bundle and fails on fresh clones
 
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] TBD (run /gsd-plan-phase 32 to break down)
+- [ ] 32-01-PLAN.md — Build-signal honesty: unconditional Velite rebuild (TEST-01) + pure manifest serializer byte-compare (TEST-02)
+- [ ] 32-02-PLAN.md — Harness signal fidelity: velite-runner `signal`, Error-safe migrate catch + loadMigrations sort test, perf-baseline stderr (TEST-08)
+- [ ] 32-03-PLAN.md — Config/task-graph/fixture hygiene: dead jest mappers (TEST-06), multi-error cross-ref fixture (TEST-07), `@blink/cli#test` turbo self-build (TEST-09)
+- [ ] 32-04-PLAN.md — CommandPalette Radix Description a11y + jest-warning removal (TEST-05)
+- [ ] 32-05-PLAN.md — Visual suite into CI: advisory `visual.yml`, prod-build baselines regenerated in-CI, networkidle removed (TEST-03, TEST-04)
 
 ### Phase 33: Code-Comment Citation Rot
 
@@ -254,7 +258,7 @@ Plans:
 
 **Depends on**: Phase 31 (the citation comments live in `velite-prepare.ts`, `velite.config.ts`, and the phase27 tests that Phase 31 refactors — rewriting after avoids churn)
 
-**Requirements**: TBD
+**Requirements**: COMMENT-01, COMMENT-02, COMMENT-03, COMMENT-04, COMMENT-05, COMMENT-06, COMMENT-07 *(derived from 33-RESEARCH.md inventory — no formal REQ IDs existed)*
 
 (The CLAUDE.md drift items from the original review were fixed in the 2026-07-08 docs pass.)
 
@@ -262,10 +266,11 @@ Plans:
 - Delete redundant numbered-step comments in `scripts/perf-baseline.ts` and `scripts/migrate-content.ts` (they restate the next line); keep the regex explanation
 - Optional one-liner WHY for the `fileURLToPath(import.meta.url)` shims in both scripts
 
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] TBD (run /gsd-plan-phase 33 to break down)
+- [ ] 33-01-PLAN.md — Wave 1: rewrite velite-prepare.ts + velite.config.ts citation comments self-contained (COMMENT-01, COMMENT-02, COMMENT-03)
+- [ ] 33-02-PLAN.md — Wave 1: clean scripts (numbered steps + ABOUTMEs + ESM shim WHYs) and phase27 test citations (COMMENT-04, COMMENT-05, COMMENT-06, COMMENT-07)
 
 ### Phase 34: apps/luna Containment & Reintegration
 
@@ -301,17 +306,20 @@ Plans:
 
 **Depends on**: Phase 31 (lint the packages after the registry/CLI refactor so new lint scripts run against final code)
 
-**Requirements**: TBD
+**Requirements**: SWEEP-01, SWEEP-02, SWEEP-03, SWEEP-04, SWEEP-05, SWEEP-06 *(derived in 35-RESEARCH.md — no formal REQ IDs for this promoted-backlog phase)*
 
 - Shared packages are never linted — no lint script in any package, and the `import-x/no-cycle` block for artax-ui literally never executes (`eslint.config.mjs`)
 - Half-built AI PR-review pipeline in `.github/scripts` (review-helpers + tests, no entry point or workflow) — wire it or delete it
 - Bare `playwright` dep in blakepetersen.io never imported (`@playwright/test` is the real one)
 - 7.8 MB gitignored `storybook-static/` residue in artax-ui + the removal-test gap
 
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] TBD (run /gsd-plan-phase 35 to break down)
+- [ ] 35-01-PLAN.md — Enable package lint (SWEEP-01) + clear artax-ui lint wave (SWEEP-02/03) [Wave 1]
+- [ ] 35-02-PLAN.md — Clear @blink/cli lint wave: E2/E3 + unused-vars, defer no-console to P34 (SWEEP-02/03) [Wave 2]
+- [ ] 35-03-PLAN.md — Point cleanups: drop bare playwright dep + storybook-static residue/test-gap (SWEEP-05/06) [Wave 1]
+- [ ] 35-04-PLAN.md — Blake-gated wire-or-delete of the orphaned AI PR-review pipeline (SWEEP-04) [Wave 1]
 
 ### Phase 36: Artax Showcase Parity & Design-System Hygiene
 
