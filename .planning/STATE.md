@@ -4,14 +4,14 @@ milestone: v1.4
 milestone_name: Content Density
 status: executing
 stopped_at: "Betterment sweep complete (WS-1..6 merged, PRs #128–#133); remaining audit workstreams filed as backlog 999.x. Next: /gsd-plan-phase 30 (editorial closure — needs Blake-authored content)."
-last_updated: "2026-07-14T21:53:44.749Z"
+last_updated: "2026-07-14T23:38:58.209Z"
 last_activity: 2026-07-14 -- Phase 35 planning complete
 progress:
   total_phases: 10
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 54
-  completed_plans: 31
-  percent: 57
+  completed_plans: 34
+  percent: 63
 ---
 
 # Project State
@@ -30,7 +30,7 @@ Plan: Not started
 Status: Ready to execute
 Last activity: 2026-07-14 -- Phase 35 planning complete
 
-Progress: [████████░░] ~85% (Phase 30 remains for v1.4)
+Progress: [██████░░░░] 63%
 
 ## Performance Metrics
 
@@ -154,6 +154,8 @@ Progress: [████████░░] ~85% (Phase 30 remains for v1.4)
 - 29-07: Did not re-run scripts/perf-baseline.ts (overwrites Phase 27 yardstick); hand-captured fullBuildWallMs/veliteWallMs/webpackCompileMs from gate runs; migrated build-perf-baseline.json schema flat→phased+delta (phase_27, phase_29, delta sub-objects); pattern reusable for v1.5+
 - 29-07: Variant 3 (architectural framing + quoted snippets + voice primitives + new-tab anchor to /install/[type]/[slug] for installable + NO inline ArtifactBody) locked as v1.4 canonical authoring pattern for all 4 DX collections; guides use MDX-only adaptation (no companion, no install anchor, requires_artifact:false) per D-14
 - **31-06:** Collapsed blink-cli `frontmatter-schema.ts` from the dual-Ajv round-trip (over `z.toJSONSchema()`) to `DxFrontmatterSchema.safeParse` — drops `ajv` + `ajv-formats`, removes the 28-02 `$schema`-stripping workaround. **Supersedes LINT-01 and decision 28-02.** Blake sign-off 2026-07-12. Error messages now use Zod issue paths (`/field: message`); `fix()` applies Zod defaults on successful parse only (no in-place mutation of invalid input). Lint tests in both `@blink/cli` and `blakepetersen.io` updated to the Zod format.
+- [Phase ?]: 33-02: phase27-duplicate-slug.test.ts ABOUTME stripped — file missed by plan inventory but covered by the zero-'Phase 27' grep gate (Rule 3)
+- [Phase ?]: 33-02: calver-hash-gate fixture description string rewritten in test baseline + on-disk mirror — only non-comment line changed in phase 33, behavior-neutral
 
 ### v1.4 Roadmap Decisions (locked at planning time)
 
@@ -184,7 +186,7 @@ Progress: [████████░░] ~85% (Phase 30 remains for v1.4)
 
 ## Session Continuity
 
-Last session: 2026-07-08
+Last session: 2026-07-14T23:37:07.046Z
 Stopped at: Betterment sweep complete (WS-1..6 merged, PRs #128–#133); remaining audit workstreams filed as backlog 999.x. Next: /gsd-plan-phase 30 (editorial closure — needs Blake-authored content).
 Resume file: None
 

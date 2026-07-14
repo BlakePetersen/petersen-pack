@@ -82,7 +82,7 @@ See: `.planning/milestones/v1.3-ROADMAP.md` for full details.
 - [ ] **Phase 30: Editorial Closure** — Real `/about` and `/start-here` copy, voice-primitive backfill across pre-existing MDX, Skills Detail typography polish, voice-lint promotion review, milestone audit
 - [x] **Phase 31: Schema Single-Source-of-Truth** — Shared const arrays/regexes/unions between blink-registry, Velite, and CLI; fix `updated_context` drift; round-trip fixture test *(promoted from 999.1, audit WS-7)*
 - [ ] **Phase 32: Test-Signal Integrity** — Fix tests that pass without proving what they claim: stale-cache passthrough, manifest byte-compare, visual suite in CI, CommandPalette a11y, turbo dependsOn *(promoted from 999.2, audit WS-8)*
-- [ ] **Phase 33: Code-Comment Citation Rot** — Rewrite `.planning/`-artifact-ID citations as self-contained WHYs; delete redundant step comments *(promoted from 999.3)*
+- [x] **Phase 33: Code-Comment Citation Rot** — Rewrite `.planning/`-artifact-ID citations as self-contained WHYs; delete redundant step comments *(promoted from 999.3)* (completed 2026-07-14)
 - [ ] **Phase 34: apps/luna Containment & Reintegration** — Luna vitest suite in CI (Postgres service container), vuln overrides refresh, toolchain drift, repo-wide prettier enforcement *(promoted from 999.4, audit WS-9)*
 - [ ] **Phase 35: Dead & Unlinted Code Sweep** — Lint shared packages, wire-or-delete half-built AI PR-review pipeline, drop phantom deps *(promoted from 999.5, audit WS-10)*
 - [x] **Phase 36: Artax Showcase Parity & Design-System Hygiene** — Document 4 missing components + parity test, dedupe ThemeToggle into artax-ui, Prism token-sync test *(promoted from 999.6, audit WS-11)*
@@ -269,8 +269,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 33-01-PLAN.md — Wave 1: rewrite velite-prepare.ts + velite.config.ts citation comments self-contained (COMMENT-01, COMMENT-02, COMMENT-03)
-- [ ] 33-02-PLAN.md — Wave 1: clean scripts (numbered steps + ABOUTMEs + ESM shim WHYs) and phase27 test citations (COMMENT-04, COMMENT-05, COMMENT-06, COMMENT-07)
+- [x] 33-01-PLAN.md — Wave 1: rewrite velite-prepare.ts + velite.config.ts citation comments self-contained (COMMENT-01, COMMENT-02, COMMENT-03)
+- [x] 33-02-PLAN.md — Wave 1: clean scripts (numbered steps + ABOUTMEs + ESM shim WHYs) and phase27 test citations (COMMENT-04, COMMENT-05, COMMENT-06, COMMENT-07)
 
 ### Phase 34: apps/luna Containment & Reintegration
 
@@ -383,7 +383,7 @@ v1.4 phases execute in numeric order: 27 -> 28 -> 29 -> 30. Phase 28 has three i
 | 30. Editorial Closure | v1.4 | 0/? | Not started | — |
 | 31. Schema Single-Source-of-Truth | v1.4 | 6/6 | Complete | 2026-07-13 |
 | 32. Test-Signal Integrity | v1.4 | 0/? | Not started | — |
-| 33. Code-Comment Citation Rot | v1.4 | 0/? | Not started | — |
+| 33. Code-Comment Citation Rot | v1.4 | 2/2 | Complete   | 2026-07-14 |
 | 34. apps/luna Containment & Reintegration | v1.4 | 0/4 | Not started | — |
 | 35. Dead & Unlinted Code Sweep | v1.4 | 0/? | Not started | — |
 | 36. Artax Showcase Parity & Design-System Hygiene | v1.4 | 0/4 | Not started | — |
