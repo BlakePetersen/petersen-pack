@@ -85,7 +85,7 @@ See: `.planning/milestones/v1.3-ROADMAP.md` for full details.
 - [ ] **Phase 33: Code-Comment Citation Rot** — Rewrite `.planning/`-artifact-ID citations as self-contained WHYs; delete redundant step comments *(promoted from 999.3)*
 - [ ] **Phase 34: apps/luna Containment & Reintegration** — Luna vitest suite in CI (Postgres service container), vuln overrides refresh, toolchain drift, repo-wide prettier enforcement *(promoted from 999.4, audit WS-9)*
 - [ ] **Phase 35: Dead & Unlinted Code Sweep** — Lint shared packages, wire-or-delete half-built AI PR-review pipeline, drop phantom deps *(promoted from 999.5, audit WS-10)*
-- [ ] **Phase 36: Artax Showcase Parity & Design-System Hygiene** — Document 4 missing components + parity test, dedupe ThemeToggle into artax-ui, Prism token-sync test *(promoted from 999.6, audit WS-11)*
+- [x] **Phase 36: Artax Showcase Parity & Design-System Hygiene** — Document 4 missing components + parity test, dedupe ThemeToggle into artax-ui, Prism token-sync test *(promoted from 999.6, audit WS-11)*
 
 ## Phase Details
 
