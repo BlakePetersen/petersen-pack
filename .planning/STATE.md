@@ -25,10 +25,10 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 
 ## Current Position
 
-Phase: 30
-Plan: Not started
-Status: Ready to execute
-Last activity: 2026-07-14 -- Phase 35 planning complete
+Phase: 34 (containment complete — pending PR #141 merge)
+Plan: 34-04 (deferral log written; luna-tests CI verification is a blocking human checkpoint)
+Status: Awaiting Blake sign-off on PR #141 checks
+Last activity: 2026-08-08 -- Phase 34 executed (4/4 plans); phase 33 merged (PR #140)
 
 Progress: [██████░░░░] 63%
 
@@ -156,6 +156,9 @@ Progress: [██████░░░░] 63%
 - **31-06:** Collapsed blink-cli `frontmatter-schema.ts` from the dual-Ajv round-trip (over `z.toJSONSchema()`) to `DxFrontmatterSchema.safeParse` — drops `ajv` + `ajv-formats`, removes the 28-02 `$schema`-stripping workaround. **Supersedes LINT-01 and decision 28-02.** Blake sign-off 2026-07-12. Error messages now use Zod issue paths (`/field: message`); `fix()` applies Zod defaults on successful parse only (no in-place mutation of invalid input). Lint tests in both `@blink/cli` and `blakepetersen.io` updated to the Zod format.
 - [Phase ?]: 33-02: phase27-duplicate-slug.test.ts ABOUTME stripped — file missed by plan inventory but covered by the zero-'Phase 27' grep gate (Rule 3)
 - [Phase ?]: 33-02: calver-hash-gate fixture description string rewritten in test baseline + on-disk mirror — only non-comment line changed in phase 33, behavior-neutral
+- **34-04:** Phase 34 shipped **containment, not full reintegration**. `apps/luna` stays gate-exempt from the main `ci` job; what changed is its security suite now runs on every PR (advisory `luna-tests`), its transitive high-severity vulns are drained (audit high 10 → 0), and safe same-major drift is closed. Breaking migrations (Tailwind 3→4, Stripe 19→22, deprecated `@react-email/components`, TS 5.5→6, lucide-react 1.x) are deferred with written rationale + follow-ups in `34-DEFERRALS.md`. Full reintegration belongs in its own phase.
+- **34-02:** `luna-tests` ships **advisory**, not required — `ci` remains the sole merge gate. The local green baseline that would have justified requiring it immediately could not be established (no Docker/Postgres available); its first real run is the Phase 34 PR. Promotion to a required branch-protection check is a documented human follow-up in `34-DEFERRALS.md` §6.
+- **34-03:** Track B (repo-wide Prettier normalization + `format:check` CI gate + scoped eslint) landed under the luna phase as separate commits rather than moving to Phase 35 — 279 of 299 unformatted files were outside luna, so the work is repo hygiene filed here, kept independently revertable.
 
 ### v1.4 Roadmap Decisions (locked at planning time)
 

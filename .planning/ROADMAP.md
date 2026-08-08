@@ -83,7 +83,7 @@ See: `.planning/milestones/v1.3-ROADMAP.md` for full details.
 - [x] **Phase 31: Schema Single-Source-of-Truth** — Shared const arrays/regexes/unions between blink-registry, Velite, and CLI; fix `updated_context` drift; round-trip fixture test *(promoted from 999.1, audit WS-7)*
 - [ ] **Phase 32: Test-Signal Integrity** — Fix tests that pass without proving what they claim: stale-cache passthrough, manifest byte-compare, visual suite in CI, CommandPalette a11y, turbo dependsOn *(promoted from 999.2, audit WS-8)*
 - [x] **Phase 33: Code-Comment Citation Rot** — Rewrite `.planning/`-artifact-ID citations as self-contained WHYs; delete redundant step comments *(promoted from 999.3)* (completed 2026-07-14)
-- [ ] **Phase 34: apps/luna Containment & Reintegration** — Luna vitest suite in CI (Postgres service container), vuln overrides refresh, toolchain drift, repo-wide prettier enforcement *(promoted from 999.4, audit WS-9)*
+- [x] **Phase 34: apps/luna Containment & Reintegration** — Luna vitest suite in CI (Postgres service container), vuln overrides refresh, toolchain drift, repo-wide prettier enforcement *(promoted from 999.4, audit WS-9)*
 - [ ] **Phase 35: Dead & Unlinted Code Sweep** — Lint shared packages, wire-or-delete half-built AI PR-review pipeline, drop phantom deps *(promoted from 999.5, audit WS-10)*
 - [x] **Phase 36: Artax Showcase Parity & Design-System Hygiene** — Document 4 missing components + parity test, dedupe ThemeToggle into artax-ui, Prism token-sync test *(promoted from 999.6, audit WS-11)*
 
@@ -384,10 +384,27 @@ v1.4 phases execute in numeric order: 27 -> 28 -> 29 -> 30. Phase 28 has three i
 | 31. Schema Single-Source-of-Truth | v1.4 | 6/6 | Complete | 2026-07-13 |
 | 32. Test-Signal Integrity | v1.4 | 0/? | Not started | — |
 | 33. Code-Comment Citation Rot | v1.4 | 2/2 | Complete   | 2026-07-14 |
-| 34. apps/luna Containment & Reintegration | v1.4 | 0/4 | Not started | — |
+| 34. apps/luna Containment & Reintegration | v1.4 | 4/4 | Complete | 2026-08-08 |
 | 35. Dead & Unlinted Code Sweep | v1.4 | 0/? | Not started | — |
 | 36. Artax Showcase Parity & Design-System Hygiene | v1.4 | 0/4 | Not started | — |
 
 ## Backlog
 
-(Empty — all six audit-filed items were promoted to phases 31-36 on 2026-07-08. File new items with /gsd-add-backlog.)
+### Phase 999.1: luna migration chain cannot apply to a fresh database (BACKLOG)
+
+**Goal:** Restore from-scratch provisioning of `apps/luna`'s Postgres schema, unblocking the advisory `luna-tests` CI job.
+
+**Requirements:** TBD
+
+**Plans:** 0 plans
+
+The two RLS migrations (`20250101000000_enable_rls_all_tables`, `20250101000001_add_deny_all_policies`) are backdated, so Prisma's lexical ordering runs them before `20251113051824_baseline_with_contracts` — the migration that creates the tables. `prisma migrate deploy` fails on migration 1 of 18 with `42P01 relation "Inquiry" does not exist`.
+
+**Impact:** breaks disaster recovery, new-environment provisioning, and developer local setup. Keeps the advisory `luna-tests` job permanently red running **zero** tests, so luna's 20-file auth / CSRF / rate-limit / audit-wrapper suite stays unmeasured. Gates the advisory→required promotion of that check.
+
+**Fix needs** a renumber paired with a `prisma migrate resolve` plan for any live database — renumbering alone desyncs `_prisma_migrations` against production.
+
+Discovered 2026-08-08 on PR #141. Full analysis: `.planning/phases/34-apps-luna-containment-reintegration/34-DEFERRALS.md` §7.
+
+Plans:
+- [ ] TBD (promote with /gsd-review-backlog when ready)
