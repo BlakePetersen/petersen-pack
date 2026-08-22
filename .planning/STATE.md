@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.4
 milestone_name: Content Density
 status: executing
-stopped_at: "Betterment sweep complete (WS-1..6 merged, PRs #128–#133); remaining audit workstreams filed as backlog 999.x. Next: /gsd-plan-phase 30 (editorial closure — needs Blake-authored content)."
-last_updated: "2026-07-14T23:38:58.209Z"
-last_activity: 2026-07-14 -- Phase 35 planning complete
+stopped_at: "v1.4 engineering-debt phases 31–36 all shipped (PRs #133–#144). Next: /gsd-plan-phase 30 (editorial closure — needs Blake-authored content)."
+last_updated: "2026-08-21T00:00:00.000Z"
+last_activity: 2026-08-21 -- Phases 32 and 35 executed and merged (PRs #142, #144)
 progress:
   total_phases: 10
-  completed_phases: 6
+  completed_phases: 9
   total_plans: 54
-  completed_plans: 34
-  percent: 63
+  completed_plans: 47
+  percent: 87
 ---
 
 # Project State
@@ -25,12 +25,14 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 
 ## Current Position
 
-Phase: 34 (containment complete — pending PR #141 merge)
-Plan: 34-04 (deferral log written; luna-tests CI verification is a blocking human checkpoint)
-Status: Awaiting Blake sign-off on PR #141 checks
-Last activity: 2026-08-08 -- Phase 34 executed (4/4 plans); phase 33 merged (PR #140)
+Phase: 35 (complete — merged as PR #144)
+Plan: 35-04 (AI PR-review pipeline wired live per Blake's decision)
+Status: All six promoted engineering-debt phases (31–36) shipped. Only Phase 30 (editorial closure) remains in v1.4, and it needs Blake-authored copy.
+Last activity: 2026-08-21 -- Phases 32 and 35 executed and merged (PRs #142, #144); visual baselines regenerated on Linux (PR #143)
 
-Progress: [██████░░░░] 63%
+Progress: [█████████░] 87%
+
+**Open action for Blake:** the repo has no secrets configured, so `ANTHROPIC_API_KEY` is unset and both AI workflows (`ai-triage`, `ai-review`) fail on it by design. Add the secret to activate them.
 
 ## Performance Metrics
 
@@ -46,6 +48,13 @@ Progress: [██████░░░░] 63%
 
 ### Decisions
 
+- **35-02 (Blake, 2026-08-21):** Type blink-cli's 36 test-double `any` sites rather than relaxing `no-explicit-any` for `**/tests/**`
+- **35-04 (Blake, 2026-08-21):** Wire the orphaned AI PR-review pipeline live rather than deleting it
+- **35-04:** Built on the `triage-engine.ts` ports pattern, not the plan's flatter sketch — the entry point stays thin so the pipeline is testable without `@actions` mocks
+- **35-04:** `@actions/core`/`@actions/github` pinned to their last CJS releases (2.0.3 / 8.0.1); v3/v9 are ESM-only and cannot load under tsx-as-CJS. Guarded by a test so the bump fails in CI, not production
+- **32-03:** `@blink/cli#test` self-builds; the global `test` task's `^build` never covered a package's own dist
+- **32-01:** `velite build --strict` in the build script — without it, schema-invalid content is silently dropped and the build exits 0
+- **32 (hook):** pre-commit now runs prettier over staged ts/tsx with `--concurrent false`; it previously ran only on json/md, so the repo-wide `format:check` gate could reject commits the hook had passed
 - **21-01:** Direct file imports in barrel (no tier-level index.ts files)
 - **21-01:** import-x/no-cycle scoped to artax-ui only with maxDepth 3
 - **21-02:** Legacy --color-terminal-* tokens kept in @theme until Plan 03 migration

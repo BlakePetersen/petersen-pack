@@ -81,10 +81,10 @@ See: `.planning/milestones/v1.3-ROADMAP.md` for full details.
 - [x] **Phase 29: Content Authoring (Greenfield + Ports)** — 20 net-new entries shipped (5 skills, 7 configs, 4 hooks, 4 guides) — exceeded all CONTENT-01..04 floors; Variant 3 pattern locked; voice-primitive torture test green across desktop-light/dark + mobile
 - [ ] **Phase 30: Editorial Closure** — Real `/about` and `/start-here` copy, voice-primitive backfill across pre-existing MDX, Skills Detail typography polish, voice-lint promotion review, milestone audit
 - [x] **Phase 31: Schema Single-Source-of-Truth** — Shared const arrays/regexes/unions between blink-registry, Velite, and CLI; fix `updated_context` drift; round-trip fixture test *(promoted from 999.1, audit WS-7)*
-- [ ] **Phase 32: Test-Signal Integrity** — Fix tests that pass without proving what they claim: stale-cache passthrough, manifest byte-compare, visual suite in CI, CommandPalette a11y, turbo dependsOn *(promoted from 999.2, audit WS-8)*
+- [x] **Phase 32: Test-Signal Integrity** — Fix tests that pass without proving what they claim: stale-cache passthrough, manifest byte-compare, visual suite in CI, CommandPalette a11y, turbo dependsOn *(promoted from 999.2, audit WS-8)* (completed 2026-08-21)
 - [x] **Phase 33: Code-Comment Citation Rot** — Rewrite `.planning/`-artifact-ID citations as self-contained WHYs; delete redundant step comments *(promoted from 999.3)* (completed 2026-07-14)
 - [x] **Phase 34: apps/luna Containment & Reintegration** — Luna vitest suite in CI (Postgres service container), vuln overrides refresh, toolchain drift, repo-wide prettier enforcement *(promoted from 999.4, audit WS-9)*
-- [ ] **Phase 35: Dead & Unlinted Code Sweep** — Lint shared packages, wire-or-delete half-built AI PR-review pipeline, drop phantom deps *(promoted from 999.5, audit WS-10)*
+- [x] **Phase 35: Dead & Unlinted Code Sweep** — Lint shared packages, wire-or-delete half-built AI PR-review pipeline, drop phantom deps *(promoted from 999.5, audit WS-10)* (completed 2026-08-21)
 - [x] **Phase 36: Artax Showcase Parity & Design-System Hygiene** — Document 4 missing components + parity test, dedupe ThemeToggle into artax-ui, Prism token-sync test *(promoted from 999.6, audit WS-11)*
 
 ## Phase Details
@@ -246,11 +246,11 @@ Tests that pass without proving what they claim. (The JSON.parse manifest guard 
 **Plans**: 5 plans
 
 Plans:
-- [ ] 32-01-PLAN.md — Build-signal honesty: unconditional Velite rebuild (TEST-01) + pure manifest serializer byte-compare (TEST-02)
-- [ ] 32-02-PLAN.md — Harness signal fidelity: velite-runner `signal`, Error-safe migrate catch + loadMigrations sort test, perf-baseline stderr (TEST-08)
-- [ ] 32-03-PLAN.md — Config/task-graph/fixture hygiene: dead jest mappers (TEST-06), multi-error cross-ref fixture (TEST-07), `@blink/cli#test` turbo self-build (TEST-09)
-- [ ] 32-04-PLAN.md — CommandPalette Radix Description a11y + jest-warning removal (TEST-05)
-- [ ] 32-05-PLAN.md — Visual suite into CI: advisory `visual.yml`, prod-build baselines regenerated in-CI, networkidle removed (TEST-03, TEST-04)
+- [x] 32-01-PLAN.md — Build-signal honesty: unconditional Velite rebuild (TEST-01) + pure manifest serializer byte-compare (TEST-02)
+- [x] 32-02-PLAN.md — Harness signal fidelity: velite-runner `signal`, Error-safe migrate catch + loadMigrations sort test, perf-baseline stderr (TEST-08)
+- [x] 32-03-PLAN.md — Config/task-graph/fixture hygiene: dead jest mappers (TEST-06), multi-error cross-ref fixture (TEST-07), `@blink/cli#test` turbo self-build (TEST-09)
+- [x] 32-04-PLAN.md — CommandPalette Radix Description a11y + jest-warning removal (TEST-05)
+- [x] 32-05-PLAN.md — Visual suite into CI: advisory `visual.yml`, prod-build baselines regenerated in-CI, networkidle removed (TEST-03, TEST-04)
 
 ### Phase 33: Code-Comment Citation Rot
 
@@ -316,10 +316,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 35-01-PLAN.md — Enable package lint (SWEEP-01) + clear artax-ui lint wave (SWEEP-02/03) [Wave 1]
-- [ ] 35-02-PLAN.md — Clear @blink/cli lint wave: E2/E3 + unused-vars, defer no-console to P34 (SWEEP-02/03) [Wave 2]
-- [ ] 35-03-PLAN.md — Point cleanups: drop bare playwright dep + storybook-static residue/test-gap (SWEEP-05/06) [Wave 1]
-- [ ] 35-04-PLAN.md — Blake-gated wire-or-delete of the orphaned AI PR-review pipeline (SWEEP-04) [Wave 1]
+- [x] 35-01-PLAN.md — Enable package lint (SWEEP-01) + clear artax-ui lint wave (SWEEP-02/03) [Wave 1]
+- [x] 35-02-PLAN.md — Clear @blink/cli lint wave: E2/E3 + unused-vars, defer no-console to P34 (SWEEP-02/03) [Wave 2]
+- [x] 35-03-PLAN.md — Point cleanups: drop bare playwright dep + storybook-static residue/test-gap (SWEEP-05/06) [Wave 1]
+- [x] 35-04-PLAN.md — Blake-gated wire-or-delete of the orphaned AI PR-review pipeline (SWEEP-04) [Wave 1]
 
 ### Phase 36: Artax Showcase Parity & Design-System Hygiene
 
@@ -337,10 +337,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 36-01-PLAN.md — Document 4 missing components + shared barrel parser + set-based parity test (reconcile counts to 19)
-- [ ] 36-02-PLAN.md — Prism↔token sync test (curated 3 token-backed hexes, reuses token-registry parser)
-- [ ] 36-03-PLAN.md — Declare phantom deps (next peer in artax-ui, prism-react-renderer dep in artax)
-- [ ] 36-04-PLAN.md — Dedupe ThemeToggle into artax-ui + document as 20th showcase component (bump counts to 20)
+- [x] 36-01-PLAN.md — Document 4 missing components + shared barrel parser + set-based parity test (reconcile counts to 19)
+- [x] 36-02-PLAN.md — Prism↔token sync test (curated 3 token-backed hexes, reuses token-registry parser)
+- [x] 36-03-PLAN.md — Declare phantom deps (next peer in artax-ui, prism-react-renderer dep in artax)
+- [x] 36-04-PLAN.md — Dedupe ThemeToggle into artax-ui + document as 20th showcase component (bump counts to 20)
 
 ## Progress
 
@@ -382,11 +382,11 @@ v1.4 phases execute in numeric order: 27 -> 28 -> 29 -> 30. Phase 28 has three i
 | 29. Content Authoring | v1.4 | 7/7 | Complete    | 2026-05-14 |
 | 30. Editorial Closure | v1.4 | 0/? | Not started | — |
 | 31. Schema Single-Source-of-Truth | v1.4 | 6/6 | Complete | 2026-07-13 |
-| 32. Test-Signal Integrity | v1.4 | 0/? | Not started | — |
+| 32. Test-Signal Integrity | v1.4 | 5/5 | Complete | 2026-08-21 |
 | 33. Code-Comment Citation Rot | v1.4 | 2/2 | Complete   | 2026-07-14 |
 | 34. apps/luna Containment & Reintegration | v1.4 | 4/4 | Complete | 2026-08-08 |
-| 35. Dead & Unlinted Code Sweep | v1.4 | 0/? | Not started | — |
-| 36. Artax Showcase Parity & Design-System Hygiene | v1.4 | 0/4 | Not started | — |
+| 35. Dead & Unlinted Code Sweep | v1.4 | 4/4 | Complete | 2026-08-21 |
+| 36. Artax Showcase Parity & Design-System Hygiene | v1.4 | 4/4 | Complete | 2026-07-14 |
 
 ## Backlog
 
@@ -405,6 +405,44 @@ The two RLS migrations (`20250101000000_enable_rls_all_tables`, `20250101000001_
 **Fix needs** a renumber paired with a `prisma migrate resolve` plan for any live database — renumbering alone desyncs `_prisma_migrations` against production.
 
 Discovered 2026-08-08 on PR #141. Full analysis: `.planning/phases/34-apps-luna-containment-reintegration/34-DEFERRALS.md` §7.
+
+Plans:
+- [ ] TBD (promote with /gsd-review-backlog when ready)
+
+### Phase 999.2: `.github/scripts` has no static analysis and is stuck on CJS (BACKLOG)
+
+**Goal:** The repo-automation directory gets a lint gate, a typecheck gate, and the `@actions` major it is currently pinned behind.
+
+**Requirements:** TBD
+
+**Plans:** 0 plans
+
+Three interlocking gaps, all found while wiring the AI review pipeline in Phase 35:
+
+- **ESLint cannot parse the directory** — `Parsing error: ... was not found by the project service`. No tsconfig covers `.github/scripts`, so every file there is unlintable.
+- **`tsconfig.test.json` omits jest from `types`** — `tsc -p` against it emits ~120 phantom `Cannot find name 'describe'` errors on `main` today. The config exists but has never been usable as a gate.
+- **`@actions/core` and `@actions/github` are pinned to 2.0.3 / 8.0.1**, their last CJS releases. v3 / v9 are ESM-only and fail at load under tsx with `ERR_PACKAGE_PATH_NOT_EXPORTED`. `__tests__/actions-runtime.test.ts` guards the pin, so dependabot's bump will fail there by design until the directory becomes ESM.
+
+**Impact:** `ai-triage.ts`, `ai-review.ts`, and their libs ship with no lint and no typecheck; `pnpm test:scripts` is their only gate. The ESM pin holds two dependencies a major behind.
+
+**Fix sketch:** give the directory a real `tsconfig.json` (`types: ["node", "jest"]`), wire it into the eslint flat config's project service, add `"type": "module"` with extension-ful relative imports, move its jest config to the ts-jest ESM preset, then take the `@actions` bumps.
+
+Discovered 2026-08-21 during Phase 35. Full analysis: `.planning/phases/35-dead-unlinted-code-sweep/deferred-items.md` D1/D4/D5.
+
+Plans:
+- [ ] TBD (promote with /gsd-review-backlog when ready)
+
+### Phase 999.3: `tsconfig.typecheck.json` excludes `scripts/**` (BACKLOG)
+
+**Goal:** `pnpm typecheck` covers `apps/blakepetersen.io/scripts/`.
+
+**Requirements:** TBD
+
+**Plans:** 0 plans
+
+The include list is `next-env.d.ts`, `src/**`, `tests/**`, `.velite/**`. Nothing in `scripts/` is typechecked — `perf-baseline.ts`, `migrate-content.ts`, and `migration-discovery.ts` get type coverage only incidentally, through ts-jest during the test run.
+
+Discovered 2026-08-08 during Phase 32 (32-02 verification).
 
 Plans:
 - [ ] TBD (promote with /gsd-review-backlog when ready)
