@@ -21,18 +21,19 @@ export default function AboutPage() {
         </h1>
 
         <div className="mb-8 flex flex-wrap gap-2">
-          <Badge variant="outline">Blake Petersen</Badge>
-          <Badge variant="outline">software engineer</Badge>
-          <Badge variant="outline">developer experience</Badge>
+          <Badge variant="outline">staff software engineer</Badge>
+          <Badge variant="outline">developer platforms</Badge>
+          <Badge variant="outline">front-end infrastructure</Badge>
         </div>
 
         <div className="space-y-4 font-mono text-lg leading-relaxed">
+          <p>I make engineering teams faster, one platform at a time.</p>
           <p>
-            Blake Petersen &mdash; software engineer focused on developer
-            experience and AI-augmented workflows.
-          </p>
-          <p className="text-muted-foreground">
-            [TODO: Blake to flesh out bio with professional context]
+            From 2022 to 2026 I was a Staff engineer on Twilio&rsquo;s Console
+            Platform team, the group that owned the shell, tooling, and
+            standards about 30 product teams used to build the Twilio Console.
+            The job was making their work easier, safer, and quicker without
+            them having to think about it.
           </p>
         </div>
       </section>
@@ -48,9 +49,6 @@ export default function AboutPage() {
             opinionated choices and makes them instantly applicable via Claude
             Code skills.
           </p>
-          <p className="text-muted-foreground">
-            [TODO: Blake to expand philosophy section]
-          </p>
         </div>
       </section>
 
@@ -64,9 +62,6 @@ export default function AboutPage() {
             Every practice documented here is applied to this codebase. The
             content pipeline, design system, and automation are all examples of
             the DX patterns described.
-          </p>
-          <p className="text-muted-foreground">
-            [TODO: Blake to add more project context]
           </p>
         </div>
       </section>
