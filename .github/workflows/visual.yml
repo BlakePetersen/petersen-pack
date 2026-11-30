@@ -15,7 +15,9 @@ on:
 
 jobs:
   visual:
-    runs-on: ubuntu-latest
+    # Pinned: screenshots depend on the OS image, and Playwright only installs
+    # on the Ubuntu releases it supports.
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v4
