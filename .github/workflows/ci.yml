@@ -84,7 +84,7 @@ jobs:
           FROM_EMAIL=test@example.com
           UPSTASH_REDIS_REST_URL=https://example.com
           UPSTASH_REDIS_REST_TOKEN=dummy_upstash_token_20chars
-          NEXT_PUBLIC_APP_URL=http://localhost:3333
+          NEXT_PUBLIC_APP_URL=http://localhost:3000
           EOF
       - name: Generate Prisma client (no postinstall — must run explicitly)
         run: pnpm --filter Luna exec prisma generate

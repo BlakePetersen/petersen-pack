@@ -59,7 +59,7 @@ describe('getImageStyles', () => {
   })
 
   describe('cropped images', () => {
-    it('should apply transform scale when crop data provided', () => {
+    it('should scale the image so the crop fills the container', () => {
       const result = getImageStyles({
         url: 'https://example.com/image.jpg',
         focalX: 0.5,
@@ -70,10 +70,11 @@ describe('getImageStyles', () => {
         cropHeight: 0.5,
       })
 
-      expect(result.image.transform).toBe('scale(2, 2)')
+      expect(result.image.width).toBe('200%')
+      expect(result.image.height).toBe('200%')
     })
 
-    it('should calculate correct transformOrigin for centered crop', () => {
+    it('should align a centered crop with the container', () => {
       const result = getImageStyles({
         url: 'https://example.com/image.jpg',
         focalX: 0.5,
@@ -84,25 +85,23 @@ describe('getImageStyles', () => {
         cropHeight: 0.5,
       })
 
-      // focalX - cropX = 0.5 - 0.25 = 0.25
-      // (0.25 / 0.5) * 100 = 50%
-      expect(result.image.transformOrigin).toBe('50% 50%')
+      expect(result.image.left).toBe('-50%')
+      expect(result.image.top).toBe('-50%')
     })
 
-    it('should calculate correct transformOrigin for off-center focal point', () => {
+    it('should align an off-center crop with the container', () => {
       const result = getImageStyles({
         url: 'https://example.com/image.jpg',
-        focalX: 0.375, // 37.5% of full image
+        focalX: 0.375,
         focalY: 0.375,
-        cropX: 0.25, // Crop starts at 25%
-        cropY: 0.25,
-        cropWidth: 0.5, // Crop is 50% wide
+        cropX: 0.5,
+        cropY: 0,
+        cropWidth: 0.5,
         cropHeight: 0.5,
       })
 
-      // focalX - cropX = 0.375 - 0.25 = 0.125
-      // (0.125 / 0.5) * 100 = 25%
-      expect(result.image.transformOrigin).toBe('25% 25%')
+      expect(result.image.left).toBe('-100%')
+      expect(parseFloat(String(result.image.top))).toBeCloseTo(0)
     })
 
     it('should handle asymmetric crops', () => {
@@ -116,24 +115,25 @@ describe('getImageStyles', () => {
         cropHeight: 0.4,
       })
 
-      expect(result.image.transform).toBe(`scale(${1 / 0.6}, ${1 / 0.4})`)
-      expect(result.image.transformOrigin).toBe(
-        `${((0.5 - 0.1) / 0.6) * 100}% ${((0.5 - 0.2) / 0.4) * 100}%`
-      )
+      expect(parseFloat(String(result.image.width))).toBeCloseTo(166.667, 2)
+      expect(parseFloat(String(result.image.height))).toBeCloseTo(250, 2)
+      expect(parseFloat(String(result.image.left))).toBeCloseTo(-16.667, 2)
+      expect(parseFloat(String(result.image.top))).toBeCloseTo(-50, 2)
     })
 
-    it('should still apply focal point when crop is present', () => {
-      const result = getImageStyles({
+    it('should show the crop regardless of focal point', () => {
+      const crop = {
         url: 'https://example.com/image.jpg',
-        focalX: 0.7,
-        focalY: 0.3,
         cropX: 0.25,
         cropY: 0.25,
         cropWidth: 0.5,
         cropHeight: 0.5,
-      })
+      }
+      const result = getImageStyles({ ...crop, focalX: 0.7, focalY: 0.3 })
 
-      expect(result.image.objectPosition).toBe('70% 30%')
+      expect(result.image.left).toBe('-50%')
+      expect(result.image.top).toBe('-50%')
+      expect(result.image.objectPosition).toBeUndefined()
     })
 
     it('should require all crop fields to be present', () => {
