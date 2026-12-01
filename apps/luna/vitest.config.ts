@@ -35,6 +35,9 @@ export default defineConfig({
       'tests/api/download.spec.ts',
     ],
     setupFiles: ['./tests/setup.ts'],
+    // next-auth imports 'next/server', which only resolves through the alias
+    // below; externalized dependencies bypass aliases.
+    server: { deps: { inline: ['next-auth'] } },
   },
   resolve: {
     alias: {

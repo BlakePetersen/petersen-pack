@@ -13,6 +13,17 @@ vi.mock('@/lib/prisma', () => ({
     usageRight: {
       findMany: vi.fn(),
     },
+    // Pass-through transaction: the route writes the contract and its audit row
+    // through `tx`.
+    $transaction: vi.fn(
+      async (cb: (tx: unknown) => Promise<unknown>): Promise<unknown> =>
+        cb({
+          contract: { create: prisma.contract.create },
+          auditLog: { create: vi.fn() },
+        })
+    ),
+    // tests/setup.ts afterAll calls prisma.$disconnect.
+    $disconnect: vi.fn(async () => {}),
   },
 }))
 
@@ -39,6 +50,7 @@ describe('POST /api/admin/contracts', () => {
       'http://localhost:3000/api/admin/contracts',
       {
         method: 'POST',
+        headers: { origin: 'http://localhost:3000' },
         body: JSON.stringify({
           clientId: 'client-1',
           shootType: 'Wedding',
@@ -68,6 +80,7 @@ describe('POST /api/admin/contracts', () => {
       'http://localhost:3000/api/admin/contracts',
       {
         method: 'POST',
+        headers: { origin: 'http://localhost:3000' },
         body: JSON.stringify({}),
       }
     )
