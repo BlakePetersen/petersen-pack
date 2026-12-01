@@ -52,6 +52,8 @@ export function HomepageImageUploadClient({
               imageId={currentImage.id}
               imageType="standalone"
               imageData={{
+                width: currentImage.width,
+                height: currentImage.height,
                 focalX: currentImage.focalX,
                 focalY: currentImage.focalY,
                 cropX: currentImage.cropX,
@@ -63,7 +65,7 @@ export function HomepageImageUploadClient({
                 flipVertical: currentImage.flipVertical,
               }}
               displayAspectRatio={
-                currentImage.cropAspectRatio?.replace(':', ' / ') || undefined
+                currentImage.cropAspectRatio?.replace(':', ' / ') || '3 / 4'
               }
               src={currentImage.url}
               alt={currentImage.altText || 'About section image'}

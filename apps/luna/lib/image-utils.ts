@@ -3,6 +3,8 @@
 
 export type ImageData = {
   url: string
+  width?: number | null
+  height?: number | null
   focalX?: number | null
   focalY?: number | null
   cropX?: number | null
@@ -20,6 +22,34 @@ export type ImageStyles = {
 }
 
 /**
+ * Parse a CSS aspect ratio such as "16 / 9" or "1.5" into width over height
+ */
+function parseAspectRatio(aspectRatio?: string): number | null {
+  const [width, height = 1] = (aspectRatio ?? '').split('/').map(Number)
+  const ratio = width / height
+  return Number.isFinite(ratio) && ratio > 0 ? ratio : null
+}
+
+/**
+ * Narrow one axis of a crop to the given size, keeping the focal point in view
+ */
+function narrowCrop(
+  start: number,
+  size: number,
+  visibleSize: number,
+  focal: number | null | undefined,
+  flipped: boolean
+): number {
+  // Crop coordinates describe the flipped image; the focal point does not
+  const focalInImage = focal != null && flipped ? 1 - focal : focal
+  const focalInCrop =
+    focalInImage == null
+      ? 0.5
+      : Math.min(Math.max((focalInImage - start) / size, 0), 1)
+  return start + focalInCrop * (size - visibleSize)
+}
+
+/**
  * Calculate styles for displaying an image with crop and focal point
  *
  * The approach for cropped images uses a two-layer technique:
@@ -28,6 +58,8 @@ export type ImageStyles = {
  * - Scale = 1/cropSize to make crop region fill the container
  * - Translate = -cropPosition * scale to move crop to top-left
  * - Flip is applied after positioning via negative scale
+ * - When the frame's shape differs from the crop's, the focal point picks which
+ *   part of the crop fills the frame. Requires the image's dimensions.
  *
  * @param imageData - Image metadata including crop and focal point
  * @param displayAspectRatio - Override aspect ratio for the container
@@ -82,18 +114,37 @@ export function getImageStyles(
   }
 
   // We have crop data - use transform-based positioning
-  const cropX = imageData.cropX!
-  const cropY = imageData.cropY!
-  const cropW = imageData.cropWidth!
-  const cropH = imageData.cropHeight!
+  let cropX = imageData.cropX!
+  let cropY = imageData.cropY!
+  let cropW = imageData.cropWidth!
+  let cropH = imageData.cropHeight!
 
   // Determine container aspect ratio from the crop
   // Always use actual crop dimensions for most accurate aspect ratio
-  let aspectRatio = `${cropW} / ${cropH}`
+  const hasDimensions = !!imageData.width && !!imageData.height
+  const cropPixelWidth = cropW * (imageData.width || 1)
+  const cropPixelHeight = cropH * (imageData.height || 1)
+  let aspectRatio = hasDimensions
+    ? `${cropPixelWidth} / ${cropPixelHeight}`
+    : `${cropW} / ${cropH}`
 
-  // Only use displayAspectRatio or cropAspectRatio as override if explicitly provided
-  if (displayAspectRatio) {
+  // Only use displayAspectRatio as override if explicitly provided
+  const frameRatio = parseAspectRatio(displayAspectRatio)
+  if (frameRatio && displayAspectRatio) {
     aspectRatio = displayAspectRatio
+  }
+
+  if (frameRatio && hasDimensions) {
+    const cropRatio = cropPixelWidth / cropPixelHeight
+    if (cropRatio > frameRatio) {
+      const visibleW = cropW * (frameRatio / cropRatio)
+      cropX = narrowCrop(cropX, cropW, visibleW, imageData.focalX, flipH)
+      cropW = visibleW
+    } else {
+      const visibleH = cropH * (cropRatio / frameRatio)
+      cropY = narrowCrop(cropY, cropH, visibleH, imageData.focalY, flipV)
+      cropH = visibleH
+    }
   }
 
   // To display a cropped region:
@@ -134,6 +185,26 @@ export function getImageStyles(
       transform,
       transformOrigin: 'center',
     },
+  }
+}
+
+/**
+ * Convert a cropper's percentage area to stored crop data, with the focal
+ * point at the center of the crop
+ */
+export function cropDataFromArea(area: {
+  x: number
+  y: number
+  width: number
+  height: number
+}) {
+  return {
+    focalX: (area.x + area.width / 2) / 100,
+    focalY: (area.y + area.height / 2) / 100,
+    cropX: area.x / 100,
+    cropY: area.y / 100,
+    cropWidth: area.width / 100,
+    cropHeight: area.height / 100,
   }
 }
 

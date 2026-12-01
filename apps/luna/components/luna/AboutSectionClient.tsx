@@ -60,11 +60,10 @@ export function AboutSectionClient({
   const imageSource = image?.url || content.imageUrl
 
   // Determine aspect ratio for container
-  const getContainerStyle = (): React.CSSProperties => {
+  const getContainerAspectRatio = (): string => {
     // Priority 1: Use saved aspect ratio if it exists (user's intent)
     if (image?.cropAspectRatio) {
-      const ratio = image.cropAspectRatio.replace(':', ' / ')
-      return { aspectRatio: ratio }
+      return image.cropAspectRatio.replace(':', ' / ')
     }
 
     // Priority 2: Calculate from crop dimensions if available
@@ -81,12 +80,13 @@ export function AboutSectionClient({
       const croppedWidth = image.cropWidth * image.width
       const croppedHeight = image.cropHeight * image.height
       const ratio = croppedWidth / croppedHeight
-      return { aspectRatio: `${ratio} / 1` }
+      return `${ratio} / 1`
     }
 
     // Default to 3:4
-    return { aspectRatio: '3 / 4' }
+    return '3 / 4'
   }
+  const containerAspectRatio = getContainerAspectRatio()
 
   return (
     <section data-section="About" className="relative px-6 py-24">
@@ -104,13 +104,15 @@ export function AboutSectionClient({
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div
             className="relative overflow-hidden rounded-lg bg-gray-200 dark:bg-gray-800"
-            style={getContainerStyle()}
+            style={{ aspectRatio: containerAspectRatio }}
           >
             {image ? (
               <EditableImage
                 imageId={image.id}
                 imageType="standalone"
                 imageData={{
+                  width: image.width,
+                  height: image.height,
                   focalX: image.focalX,
                   focalY: image.focalY,
                   cropX: image.cropX,
@@ -121,9 +123,7 @@ export function AboutSectionClient({
                   flipHorizontal: image.flipHorizontal,
                   flipVertical: image.flipVertical,
                 }}
-                displayAspectRatio={
-                  image.cropAspectRatio?.replace(':', ' / ') || undefined
-                }
+                displayAspectRatio={containerAspectRatio}
                 src={image.url}
                 alt={image.altText || content.heading}
                 fill

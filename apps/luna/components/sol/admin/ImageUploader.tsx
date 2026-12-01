@@ -7,7 +7,11 @@ import { useState, useCallback, useRef } from 'react'
 import { Upload, X } from 'lucide-react'
 import Image from 'next/image'
 import Cropper, { Area } from 'react-easy-crop'
-import { ASPECT_RATIOS, AspectRatioKey } from '@/lib/image-utils'
+import {
+  ASPECT_RATIOS,
+  AspectRatioKey,
+  cropDataFromArea,
+} from '@/lib/image-utils'
 
 type ImageData = {
   url: string
@@ -132,12 +136,7 @@ export function ImageUploader({
 
     const imageData: ImageData = {
       url: imageUrl,
-      focalX: crop.x,
-      focalY: crop.y,
-      cropX: croppedArea.x / 100,
-      cropY: croppedArea.y / 100,
-      cropWidth: croppedArea.width / 100,
-      cropHeight: croppedArea.height / 100,
+      ...cropDataFromArea(croppedArea),
       cropAspectRatio: aspectRatio === 'original' ? null : aspectRatio,
     }
 
