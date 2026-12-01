@@ -189,13 +189,13 @@ describe('getImageStyles', () => {
     it('should show the whole crop when image dimensions are unknown', () => {
       const result = getImageStyles(
         { ...photo, width: null, height: null, focalX: 0.3 },
-        '1 / 1'
+        '3 / 1'
       )
 
       expect(visibleRegion(result)).toEqual([0.25, 0.25, 0.5, 0.5])
     })
 
-    it.each(['custom', '0 / 1', '1 / 0', ''])(
+    it.each(['custom', '0 / 1', '1 / 0', '-1 / 1', ''])(
       'should show the whole crop in its own shape for frame "%s"',
       (frame) => {
         const result = getImageStyles({ ...photo, focalX: 0.3 }, frame)
