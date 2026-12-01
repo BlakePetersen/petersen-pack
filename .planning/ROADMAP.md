@@ -446,3 +446,20 @@ Discovered 2026-08-08 during Phase 32 (32-02 verification).
 
 Plans:
 - [ ] TBD (promote with /gsd-review-backlog when ready)
+
+### Phase 999.7: luna admin mutations have no test that an audit row is written (BACKLOG)
+
+**Goal:** Every mutation in `apps/luna/app/api/admin` has a test proving it writes the `AuditLog` row it should.
+
+**Requirements:** TBD
+
+**Plans:** 0 plans
+
+`withAudit` only marks the handler chain; each handler writes its own row inside its `$transaction`. `tests/api/admin-wrappers.spec.ts` (PR #150) proves all 64 non-public mutations pass through `withAudit`, not that a row is written, so deleting a handler's audit write would fail no test there.
+
+**Fix sketch:** for each mutation, seed the records it needs in the `luna-tests` Postgres, call it as an admin, and assert one `AuditLog` row with the expected `action`, `actorId`, and `resourceId`. Assert that a rolled-back transaction leaves no row.
+
+Discovered 2026-11-30 while replacing the wrapper inspection in PR #150.
+
+Plans:
+- [ ] TBD (promote with /gsd-review-backlog when ready)
