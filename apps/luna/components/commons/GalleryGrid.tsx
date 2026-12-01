@@ -150,6 +150,8 @@ export default function GalleryGrid({ images, title }: GalleryGridProps) {
           imageId={image.id}
           imageType="gallery"
           imageData={{
+            width: image.width,
+            height: image.height,
             focalX: image.focalX,
             focalY: image.focalY,
             cropX: image.cropX,

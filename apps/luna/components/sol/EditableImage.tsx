@@ -14,6 +14,8 @@ type EditableImageProps = ImageProps & {
   imageId: string
   imageType: 'gallery' | 'service' | 'blog' | 'hero' | 'standalone'
   imageData?: {
+    width?: number | null
+    height?: number | null
     focalX?: number | null
     focalY?: number | null
     cropX?: number | null
@@ -56,6 +58,8 @@ export function EditableImage({
     ? getImageStyles(
         {
           url: imageProps.src as string,
+          width: imageData.width,
+          height: imageData.height,
           focalX: imageData.focalX,
           focalY: imageData.focalY,
           cropX: imageData.cropX,
@@ -91,14 +95,7 @@ export function EditableImage({
   const shouldUseFill =
     fill === true || (fill === undefined && !hasExplicitDimensions)
 
-  // Remove aspectRatio from container styles (parent handles it)
-  const containerStyle =
-    hasCrop && styles?.container
-      ? {
-          ...styles.container,
-          aspectRatio: undefined, // Parent container sets this
-        }
-      : undefined
+  const containerStyle = hasCrop ? styles?.container : undefined
 
   return (
     <div
